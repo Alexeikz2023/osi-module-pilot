@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Модуль ОСИ · Публичный тестовый стенд</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="На главную">
+      <span class="brand-mark" aria-hidden="true">ОСИ</span>
+      <span><strong>Модульная платформа</strong><small>Публичный тестовый стенд</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="simulation">Симуляция · без сервера</span>
+      <button id="reset" class="button ghost" type="button">Сбросить тест</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="Навигация">
+      <a class="nav-link active" href="#overview" data-screen="overview">Обзор</a>
+      <a class="nav-link" href="#models" data-screen="models">Модели модулей</a>
+      <a class="nav-link" href="#constructor" data-screen="constructor">Конструктор</a>
+      <a class="nav-link" href="#integration" data-screen="integration">Интеграция с ОСИ</a>
+      <a class="nav-link" href="#journal" data-screen="journal">Журнал теста</a>
+      <div class="side-note">
+        <strong>Важно</strong>
+        <p>Здесь нет исходного кода ОСИ, реальных жильцов, документов, Telegram и API.</p>
+      </div>
+    </aside>
+
+    <main id="main" tabindex="-1">
+      <section id="overview" class="screen active-screen" aria-labelledby="overview-title">
+        <div class="page-head">
+          <div><p class="eyebrow">Пилот отдельного проекта</p><h1 id="overview-title">Модуль, который подключается к ОСИ</h1></div>
+          <span class="status neutral">Статический прототип</span>
+        </div>
+        <p class="lead">Стенд показывает принцип: основной проект ОСИ остаётся отдельным контуром, а дополнительные функции подключаются как независимые модули через согласованный интерфейс.</p>
+
+        <div class="architecture" aria-label="Схема модульной интеграции">
+          <article class="arch-core"><span>Основной контур</span><strong>Проект ОСИ</strong><small>Пользователи · дома · права · документы</small></article>
+          <div class="connector"><span>↔</span><small>контракт модуля</small></div>
+          <article class="arch-module"><span>Отдельный проект</span><strong id="selected-module-name">Модуль обращений</strong><small id="selected-module-detail">Заявки жителей и контроль исполнения</small></article>
+        </div>
+
+        <div class="metrics">
+          <article><span>Доступные модели</span><strong>4</strong><small>для сравнения в пилоте</small></article>
+          <article><span>Активный сценарий</span><strong id="metric-active">Обращения</strong><small>можно сменить в каталоге</small></article>
+          <article><span>Интеграция</span><strong>Имитация</strong><small>без передачи данных</small></article>
+          <article><span>Данные</span><strong>Учебные</strong><small>сохраняются только во вкладке</small></article>
+        </div>
+
+        <div class="panel split-panel">
+          <div>
+            <p class="eyebrow">Быстрый тест</p>
+            <h2>Проверьте полный путь модуля</h2>
+            <ol class="test-steps">
+              <li><span>1</span>Выберите модель функции</li>
+              <li><span>2</span>Настройте её в конструкторе</li>
+              <li><span>3</span>Запустите имитацию подключения</li>
+              <li><span>4</span>Проверьте журнал событий</li>
+            </ol>
+          </div>
+          <div class="scenario-card">
+            <span class="status ready">Готово к тесту</span>
+            <h3 id="scenario-title">Обращение жителя</h3>
+            <p id="scenario-copy">Житель сообщает о неисправности освещения. Модуль создаёт заявку, назначает ответственного и показывает статус.</p>
+            <button class="button primary" type="button" data-go="models">Начать сценарий</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="models" class="screen" aria-labelledby="models-title">
+        <div class="page-head">
+          <div><p class="eyebrow">Каталог подходов</p><h1 id="models-title">Модели отдельного модуля</h1></div>
+          <span class="status neutral">Выберите одну</span>
+        </div>
+        <p class="lead">Это не AI-модели. Это четыре продуктовые модели того, каким может быть подключаемый модуль ОСИ. Выбор меняет следующий тестовый сценарий.</p>
+        <div class="model-grid" id="model-grid">
+          <article class="model-card selected" data-model="appeals" tabindex="0">
+            <div class="model-top"><span class="model-code">01</span><span class="status ready">Рекомендуется для старта</span></div>
+            <h2>Обращения и заявки</h2>
+            <p>Житель создаёт обращение, ОСИ назначает ответственного, сроки и результат.</p>
+            <ul><li>Понятный пилот</li><li>Низкий риск данных</li><li>Быстрый эффект</li></ul>
+            <button class="button select-model" type="button">Выбрано</button>
+          </article>
+          <article class="model-card" data-model="vendors" tabindex="0">
+            <div class="model-top"><span class="model-code">02</span><span class="status neutral">Операционный</span></div>
+            <h2>Подрядчики и работы</h2>
+            <p>Задачи подрядчикам, этапы выполнения, акты и оценка результата.</p>
+            <ul><li>Контроль сроков</li><li>Фото до/после — в рабочей версии</li><li>История работ</li></ul>
+            <button class="button select-model" type="button">Выбрать</button>
+          </article>
+          <article class="model-card" data-model="votes" tabindex="0">
+            <div class="model-top"><span class="model-code">03</span><span class="status neutral">Требует проверки</span></div>
+            <h2>Опросы и решения</h2>
+            <p>Подготовка вопросов, информирование и фиксация учебного результата.</p>
+            <ul><li>Не является юридическим голосованием</li><li>Нужна проверка полномочий</li><li>Отдельный аудит</li></ul>
+            <button class="button select-model" type="button">Выбрать</button>
+          </article>
+          <article class="model-card" data-model="services" tabindex="0">
+            <div class="model-top"><span class="model-code">04</span><span class="status neutral">Расширение</span></div>
+            <h2>Каталог сервисов дома</h2>
+            <p>Заказ дополнительных услуг с прозрачным статусом и правилами.</p>
+            <ul><li>Отдельные поставщики</li><li>Тарифы в рабочем контуре</li><li>Можно развивать поэтапно</li></ul>
+            <button class="button select-model" type="button">Выбрать</button>
+          </article>
+        </div>
+        <div class="sticky-action"><span>Выбрано: <strong id="chosen-label">Обращения и заявки</strong></span><button class="button primary" type="button" data-go="constructor">Перейти к настройке</button></div>
+      </section>
+
+      <section id="constructor" class="screen" aria-labelledby="constructor-title">
+        <div class="page-head">
+          <div><p class="eyebrow">Конструктор пилота</p><h1 id="constructor-title">Настройка модуля</h1></div>
+          <span class="status neutral" id="constructor-status">Не настроен</span>
+        </div>
+        <div class="builder-grid">
+          <form id="module-form" class="panel" novalidate>
+            <h2 id="form-title">Обращения и заявки</h2>
+            <p class="muted">Все значения учебные и остаются в текущей вкладке браузера.</p>
+            <label>Название модуля<input id="module-name" maxlength="60" value="Модуль обращений" required></label>
+            <label>Первый процесс<select id="workflow"><option>Неисправность в доме</option><option>Запрос документа</option><option>Предложение жителя</option></select></label>
+            <label>Срок реакции<select id="sla"><option value="4">4 часа</option><option value="24" selected>24 часа</option><option value="72">3 дня</option></select></label>
+            <fieldset><legend>Какие функции показать</legend>
+              <label class="check"><input type="checkbox" checked value="Создание заявки">Создание заявки</label>
+              <label class="check"><input type="checkbox" checked value="Назначение ответственного">Назначение ответственного</label>
+              <label class="check"><input type="checkbox" checked value="Контроль срока">Контроль срока</label>
+              <label class="check"><input type="checkbox" value="Оценка результата">Оценка результата</label>
+            </fieldset>
+            <p id="form-error" class="error" role="alert" hidden>Укажите название и выберите хотя бы одну функцию.</p>
+            <button class="button primary" type="submit">Сохранить конфигурацию</button>
+          </form>
+          <article class="preview-card" aria-live="polite">
+            <p class="eyebrow">Предпросмотр</p>
+            <h2 id="preview-name">Модуль обращений</h2>
+            <dl>
+              <div><dt>Тип</dt><dd id="preview-type">Обращения и заявки</dd></div>
+              <div><dt>Процесс</dt><dd id="preview-flow">Неисправность в доме</dd></div>
+              <div><dt>Реакция</dt><dd id="preview-sla">24 часа</dd></div>
+              <div><dt>Функции</dt><dd id="preview-features">3 выбрано</dd></div>
+            </dl>
+            <div class="preview-message"><span>Учебная заявка № М-001</span><strong>Не работает свет на 3 этаже</strong><small>Статус: новая · данные вымышлены</small></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="integration" class="screen" aria-labelledby="integration-title">
+        <div class="page-head">
+          <div><p class="eyebrow">Безопасная имитация</p><h1 id="integration-title">Подключение к проекту ОСИ</h1></div>
+          <span class="status neutral" id="integration-status">Не запускалось</span>
+        </div>
+        <p class="lead">Реального API здесь нет. Тест только показывает последовательность будущего подключения и обязательные границы между проектами.</p>
+        <div class="integration-layout">
+          <div class="panel checklist">
+            <h2>Контракт интеграции</h2>
+            <label class="check"><input type="checkbox" checked disabled>Отдельный репозиторий и независимый релиз</label>
+            <label class="check"><input type="checkbox" checked disabled>Только минимальные идентификаторы дома и роли</label>
+            <label class="check"><input type="checkbox" checked disabled>Права проверяет основной контур ОСИ</label>
+            <label class="check"><input type="checkbox" checked disabled>Отзыв доступа действует сразу</label>
+            <label class="check"><input type="checkbox" checked disabled>Персональные данные не входят в публичный пилот</label>
+          </div>
+          <div class="panel simulator">
+            <h2>Симулятор подключения</h2>
+            <div class="pipeline" id="pipeline">
+              <div data-step="0"><span>1</span><strong>Проверка конфигурации</strong><small>ожидает</small></div>
+              <div data-step="1"><span>2</span><strong>Согласование прав</strong><small>ожидает</small></div>
+              <div data-step="2"><span>3</span><strong>Подключение маршрута</strong><small>ожидает</small></div>
+              <div data-step="3"><span>4</span><strong>Тестовая заявка</strong><small>ожидает</small></div>
+            </div>
+            <button id="run-integration" class="button primary" type="button">Запустить имитацию</button>
+            <p id="integration-message" class="muted" role="status">Сначала сохраните конфигурацию модуля.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="journal" class="screen" aria-labelledby="journal-title">
+        <div class="page-head"><div><p class="eyebrow">Локальная история</p><h1 id="journal-title">Журнал теста</h1></div><button id="clear-journal" class="button ghost" type="button">Очистить журнал</button></div>
+        <div class="panel journal-panel">
+          <table><thead><tr><th>Время</th><th>Событие</th><th>Результат</th></tr></thead><tbody id="journal-body"></tbody></table>
+          <p id="journal-empty" class="empty">Событий пока нет. Выберите модель и пройдите тест.</p>
+        </div>
+        <div class="boundary"><strong>Что этот пилот не доказывает</strong><p>Он не проверяет серверную авторизацию, защиту персональных данных, реальную интеграцию с Telegram, юридическую значимость действий, нагрузку или размещение данных в Казахстане.</p></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
